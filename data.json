@@ -8,7 +8,7 @@
     "snapshotTime": "22:35",
     "cadence": "Rebuilt each night",
     "heroNote": "Rebuilt each night from the day's work across every project, active or settled.",
-    "refreshedAt": "2026-12-26T21:35:00Z"
+    "refreshedAt": "2026-12-26T22:00:28Z"
   },
   "glance": [
     {
@@ -111,7 +111,7 @@
       "name": "AI Children's Book Studio",
       "chats": 1
     },
-     {
+    {
       "name": "Night Shift Retro Site",
       "chats": 1
     },
