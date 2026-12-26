@@ -5,7 +5,7 @@
     "date": "2026-12-26",
     "dateLabel": "26 December 2026",
     "dateShort": "26.12.2026",
-    "snapshotTime": "22:35",
+    "snapshotTime": "23:45",
     "cadence": "Rebuilt each night",
     "heroNote": "Rebuilt each night from the day's work across every project, active or settled.",
     "refreshedAt": "2026-12-26T22:00:28Z"
@@ -18,14 +18,14 @@
     },
     {
       "id": "chats",
-      "value": 48,
+      "value": 50,
       "label": "chats"
     },
     {
       "id": "running",
       "value": 0,
       "label": "chats running",
-      "note": "at 22:35"
+      "note": "at 23:45"
     },
     {
       "id": "artifacts",
@@ -45,7 +45,7 @@
     },
     {
       "name": "Santorini Reel",
-      "chats": 7
+      "chats": 8
     },
     {
       "name": "DragonDetector",
@@ -65,7 +65,7 @@
     },
     {
       "name": "Freebuff Stats Site",
-      "chats": 2
+      "chats": 3
     },
     {
       "name": "Vercel Fast Origin Transfer Audit",
@@ -175,11 +175,11 @@
     },
     {
       "date": "2026-12-25",
-      "chats": 10
+      "chats": 8
     },
     {
       "date": "2026-12-26",
-      "chats": 20
+      "chats": 24
     }
   ],
   "subagents": {
