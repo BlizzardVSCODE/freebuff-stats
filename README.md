@@ -1,15 +1,32 @@
-# Freebuff by the numbers
+# Srijan's Freebuff ledger
 
-A public, single-page ledger of Sarang's Freebuff activity for 21 December 2026. It is plain HTML, CSS and JavaScript with no framework, no build step and no GitHub Actions.
+A calm, public, single-page ledger of Srijan's Freebuff and GitHub activity (`@BlizzardVSCODE`). It is plain HTML, CSS and JavaScript with no framework and no build step.
+
+Based on [sarang-cmd/freebuff-stats](https://github.com/sarang-cmd/freebuff-stats). The concept is the same. The design, the data and the words are Srijan's own.
+
+Live site: https://blizzardvscode.github.io/freebuff-stats/
+
+## What is on the page
+
+- **At a glance**: public repositories, commits by Srijan, releases, pull requests, and Freebuff chats (Not yet).
+- **Projects and commits**: commits by Srijan per public repository, with a note for Freebuff projects.
+- **Activity by day**: a day grid for the last 26 weeks plus current and longest streaks.
+- **Repositories**: details for every public repository, with commits, releases, pull requests, issues, stars and links.
+- **Watchers and alerts**: ready for Freebuff Desktop numbers, says Not yet with the source until then.
+- **Artifacts and recaps**: ready for Freebuff document and recap counts, says Not yet with the source until then.
+- **Tokens and burn**, **Tokenmaxxing**: ready for Freebuff Usage numbers, says Not yet with the source until then.
+- **Standing rules**: Srijan's working rules, wired into the page.
+- **How this page updates**: the data path and the colophon.
 
 ## Files
 
-- `index.html` contains the page structure and a matching snapshot for direct file opens.
-- `styles.css` holds the dark editorial layout, responsive rules, canvas atmosphere and motion.
-- `app.js` loads the data, renders every count, chart and table, and runs the index panel, scroll rail and reveal animations.
-- `tokens.js` renders the Tokens and burn and Tokenmaxxing sections from the token and burn fields.
-- `data.json` is the canonical data source.
-- `README.md` is this file.
+- `index.html`: page structure and a matching inline snapshot for direct file opens.
+- `styles.css`: warm neutral light and dark themes, responsive layout, quiet motion.
+- `app.js`: loads data, renders counts, the day grid, repository cards and the rules, and runs the sidebar, theme switch and scroll spy.
+- `tokens.js`: renders the tokens, burn and tokenmaxxing chapters.
+- `data.json`: the canonical data source.
+- `scripts/refresh.mjs`: rebuilds the GitHub fields in `data.json` from the GitHub API and updates the inline snapshot in `index.html`.
+- `.github/workflows/refresh.yml`: runs the refresh script on each push to `main` and once a day.
 
 ## View locally
 
@@ -19,71 +36,50 @@ Serve the folder over HTTP:
 python3 -m http.server 3000
 ```
 
-Then open `http://localhost:3000/`.
+Then open `http://localhost:3000/`. You can also open `index.html` directly from disk. Browsers block `fetch()` for local files, so in that case the page reads the inline snapshot inside `index.html`.
 
-You can also open `index.html` directly from disk. Browsers block `fetch()` for local files, so in that case `app.js` reads the identical snapshot inside `index.html`.
+## Update the GitHub numbers
 
-## Nightly refresh
+The Refresh data workflow does this for you. On each push to `main` and once a day at 06:15 UTC it:
 
-A Cloudflare Worker checks the repository every 5 minutes. On each check, it reads `data.json` and `index.html` from `main` and compares the `data.json` snapshot with the inline snapshot in `index.html`.
+1. Counts public repositories, commits authored by `BlizzardVSCODE`, releases, pull requests and issues from the GitHub API.
+2. Builds `activityByDay` and the streaks from the commit dates.
+3. Writes `data.json` and the matching `<script id="data-fallback">` block in `index.html`.
+4. Commits both files with the message `Refresh data from GitHub`.
 
-When the two snapshots differ, the Worker stamps `meta.refreshedAt`, validates the snapshot, and writes two files in one commit on `main`:
+The workflow commit only touches `data.json` and `index.html`, which are ignored by the push trigger, so it does not loop.
 
-- `data.json`, the canonical data served with the page.
-- The `<script id="data-fallback" type="application/json">` block in `index.html`, with the same data for direct file opens.
+If the workflow is disabled on the fork, open the Actions tab, enable workflows, then run **Refresh data** with **Run workflow**. You can also run it by hand:
 
-When the two snapshots match, the Worker makes no commit.
+```sh
+node scripts/refresh.mjs
+# optional: raise the rate limit or count another account
+GITHUB_TOKEN=... GITHUB_USER=BlizzardVSCODE node scripts/refresh.mjs
+```
 
-GitHub Pages serves the new files after its normal build, usually within a minute.
+The script keeps every Freebuff field exactly as it is.
 
-The Worker is `freebuff-stats-refresh`. Its health endpoint is `https://freebuff-stats-refresh.scmd.workers.dev/`. It runs on a Cloudflare cron trigger, not a GitHub Actions workflow.
+## Add your Freebuff numbers
 
-The Worker authenticates as a private GitHub App named `Freebuff Stats Refresh`, installed on this repository only. The app has `Contents: Read and write` for `sarang-cmd/freebuff-stats`. Its private key lives in Cloudflare Workers KV. Each run mints a short-lived installation token, so no personal access token is needed.
+The GitHub fields are real and refresh on their own. Freebuff Desktop data lives on Srijan's PC, so it is not read from here. Paste it into `data.json`, commit, and the page fills in. The refresh script does not overwrite these fields.
 
-To set up or reconnect the app, open `https://freebuff-stats-refresh.scmd.workers.dev/setup`. The page asks GitHub to create the app, then asks you to install it on `sarang-cmd/freebuff-stats`.
+- **Chats and projects**: set `glance` item `chats` to a number and replace `projects` with `{ "name": "...", "commits": N }` rows from your Freebuff Desktop local-projects folder (`C:\Users\blizz\.config\freebuff-desktop\local-projects`). The chart label says commits, so keep Freebuff projects as a separate list if you add them, or edit the label in `index.html`.
+- **Watchers**: `watchers.total` and `watchers.items` as `{ "name": "...", "count": N }`.
+- **Alerts**: `alerts.sources` as `{ "name": "...", "count": N }`.
+- **Artifacts**: `artifacts.documents`, `artifacts.dailyRecapCards` and `artifacts.recapsByDay` as `{ "date": "YYYY-MM-DD", "count": N }`.
+- **Tokens**: from Freebuff Usage settings (`freebuff.com/?settings=usage`) or the CLI `/usage` and `/stats`: `tokens.total`, `tokens.input`, `tokens.output`, `tokens.costUsd`, `tokens.savedUsd`, `tokens.peakDay` (`{ "date": "...", "tokens": N }`), `tokens.byDay` (`{ "date": "...", "tokens": N }`), `tokens.recent`, and optionally `tokens.mostInChat` only from a measured per-chat figure.
+- **Burn**: from Freebuff Usage or `GET /api/v1/freebuff/session`, in freebucks: `burned.today` (`{ "used": N, "limit": N, "remaining": N }`), `burned.byDay` (`{ "date": "...", "used": N, "limit": N }`), `burned.peak`.
+- **Tokenmaxxing**: `tokenmaxxing.mostInChat`, `tokenmaxxing.closestToLimit`, `tokenmaxxing.daysAtLimit`. The page derives peaks from `tokens` and `burned` when those are empty.
 
-To publish new numbers, write a complete dashboard snapshot to `data.json` on `main`. The next check, within 5 minutes, stamps it, updates the inline snapshot in `index.html` to match, and commits both files. The job rejects a snapshot that is missing required sections or contains an em dash or en dash.
+Every empty field shows `Not yet` and names its source. No number is estimated.
 
-### Data shape
+## Design
 
-- `meta`: `title`, `owner`, `date`, `dateLabel`, `dateShort`, `snapshotTime`, `cadence`, `heroNote`. The Worker stamps `refreshedAt`, an ISO UTC time, when it syncs a new snapshot.
-- `glance`: list of `{ id, value, label, note? }`. The ids are `projects`, `chats`, `running`, `artifacts` and `watchers`.
-- `projects`: list of `{ name, chats }`.
-- `activityByDay`: list of `{ date, chats }` with `YYYY-MM-DD` dates.
-- `subagents`: `orderedToday`, `floorLabel`, `floorNote`, `totalLabel`, `pastDaysNote` and `crews` as a list of `{ name, count, note, state? }`.
-- `watchers`: `total` and `items` as a list of `{ name, count }`.
-- `alerts`: `sources` as a list of `{ name, count }`.
-- `artifacts`: `documents`, `dailyRecapCards` and `recapsByDay` as a list of `{ date, count }`.
-- `tokens`: `total`, `input`, `output`, `costUsd`, `savedUsd`, `peakDay` as `{ date, tokens }`, `currentStreak`, `longestStreak`, `recent` as `{ days, messages, total, input, cacheRead, output }`, `mostInChat` as `{ name, tokens }`, `byDay` as a list of `{ date, tokens }`, `source` and `note`. Any figure may be `null` or an empty list. The page uses `recent.input` and `recent.output` on the input and output cards when lifetime input and output are empty, and labels those cards with the recent window.
-- `burned`: `today` as `{ used, limit, remaining? }` in freebucks, `peak` as `{ date, used, limit }`, `byDay` as a list of `{ date, used, limit }`, `source` and `note`.
-- `tokenmaxxing`: `peakDay` as `{ date, tokens }`, `mostInChat` as `{ name, tokens }`, `closestToLimit` as `{ date, used, limit, percent? }`, `daysAtLimit` and `note`. The page falls back to `tokens` and `burned` when these are empty.
-- `rules`: list of `{ text, em }`, where `em` is the phrase shown in italic inside `text`.
-
-### Token, burn and tokenmaxxing data
-
-The page shows tokens, burn and tokenmaxxing in chapters 07 and 08. Every value reads from the fields above. When a field is empty, the page shows `Not yet` and names the field and its source. No token figure is estimated. Burn is measured in freebucks, where one hour equals 5 freebucks.
-
-Real sources for these fields:
-
-- Freebuff account Usage settings (`freebuff.com/?settings=usage`) show spend and allowance over time, and provider cost.
-- The Freebuff CLI `/usage` and `/stats` commands print the account usage summary.
-- The usage summary carries lifetime tokens (`totalTokens`, `inputTokens`, `outputTokens`, `costUsd`), the first token date, the peak token day, token days for the activity map, recent usage and sessions by model. Map these to `tokens`.
-- The session snapshot from `GET /api/v1/freebuff/session` carries daily freebucks (`limit`, `spent`, `remaining`) and the wallet. Map these to `burned.today` and `burned.byDay`.
-- Session charges show freebucks charged and returned per session. Use them for daily burn history in `burned.byDay` and `burned.peak`.
-- Freebuff usage summaries are per account day, not per chat, so `tokens.mostInChat` needs a measured figure from another source before it can be filled.
-
-## Design and behavior
-
-- Dark editorial layout with a warm orange accent, hairline rules, a serif and mono type pairing and generous spacing.
-- Fraunces, Instrument Sans and DM Mono load from Google Fonts. Local serif, sans and mono fallbacks are declared in `styles.css`.
-- Counts count up when they enter the viewport.
-- Horizontal bars, vertical bars, alert bars and tally marks draw in on scroll.
-- A canvas layer draws slow stars and quiet grain behind the page.
-- A vertical scroll progress rail with chapter ticks appears on wide screens. A thin top bar shows progress on smaller screens.
-- `Index` in the top bar opens a chapter list. It closes with `Escape`, a link click or the `Close` button and keeps keyboard focus inside the open panel.
-- Every animation checks `prefers-reduced-motion`. With reduced motion, counts, bars, reveals and the canvas show their final state and the canvas stops animating.
-- The page was checked at desktop and phone widths.
+- Warm neutral dark and light themes: dark uses `#171614` background, `#1C1B19` surface, `#E5E1D9` text, `#9C978E` muted and `#C0915F` accent. Light uses `#EFEDE8`, `#F8F7F4`, `#1F1E1B`, `#5F5C56` and `#90542B`.
+- System Windows type: Segoe UI Variable with Segoe UI and system fallbacks, and Cascadia Mono for numbers.
+- A fixed sidebar with section links on desktop, a slide-over menu on small screens, a theme switch, soft cards and hairline borders.
+- Motion is short and quiet. Every animation respects `prefers-reduced-motion`.
 
 ## Publish
 
-The site publishes from the `main` branch, repository root, with GitHub Pages. There is no workflow file and no build output.
+The site publishes from the `main` branch, repository root, with GitHub Pages. There is no build output.
