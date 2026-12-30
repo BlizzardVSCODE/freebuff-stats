@@ -138,19 +138,29 @@
     "source": "Source: Freebuff artifacts and daily recaps on Srijan's PC."
   },
   "tokens": {
-    "total": null,
+    "total": 177700000,
     "input": null,
     "output": null,
     "costUsd": null,
-    "savedUsd": null,
-    "peakDay": null,
-    "currentStreak": null,
-    "longestStreak": null,
-    "recent": {},
+    "savedUsd": 121,
+    "peakDay": {
+      "date": "2026-12-26",
+      "tokens": 89600000
+    },
+    "currentStreak": 1,
+    "longestStreak": 2,
+    "recent": {
+      "days": 7,
+      "messages": 1217,
+      "total": 176200000,
+      "input": 174800000,
+      "cacheRead": 168400000,
+      "output": 1300000
+    },
     "mostInChat": null,
     "byDay": [],
-    "source": "Freebuff Usage settings (freebuff.com/?settings=usage) or the CLI /usage and /stats",
-    "note": "Still missing: every token figure. Paste tokens.total, tokens.input, tokens.output, tokens.costUsd, tokens.savedUsd, tokens.peakDay, tokens.byDay and tokenmaxxing fields from Freebuff Usage. tokens.mostInChat needs a measured per-chat figure."
+    "source": "Freebuff Usage page, 30 December 2026",
+    "note": "Still missing: tokens.byDay, lifetime tokens.input and tokens.output, tokens.costUsd and tokens.mostInChat. These are not shown on the Usage page yet. tokens.mostInChat needs a measured per-chat figure."
   },
   "burned": {
     "today": null,

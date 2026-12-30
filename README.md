@@ -14,7 +14,7 @@ Live site: https://blizzardvscode.github.io/freebuff-stats/
 - **Repositories**: details for every public repository, with commits, releases, pull requests, issues, stars and links.
 - **Watchers and alerts**: ready for Freebuff Desktop numbers, says Not yet with the source until then.
 - **Artifacts and recaps**: ready for Freebuff document and recap counts, says Not yet with the source until then.
-- **Tokens and burn**, **Tokenmaxxing**: ready for Freebuff Usage numbers, says Not yet with the source until then.
+- **Tokens and burn**, **Tokenmaxxing**: tokens, saved cost, peak day, streaks and the last 7 days come from Srijan's Freebuff Usage page. Burn, per-day token history and the per-chat peak say Not yet with the source until then.
 - **Standing rules**: Srijan's working rules, wired into the page.
 - **How this page updates**: the data path and the colophon.
 
@@ -67,7 +67,7 @@ The GitHub fields are real and refresh on their own. Freebuff Desktop data lives
 - **Watchers**: `watchers.total` and `watchers.items` as `{ "name": "...", "count": N }`.
 - **Alerts**: `alerts.sources` as `{ "name": "...", "count": N }`.
 - **Artifacts**: `artifacts.documents`, `artifacts.dailyRecapCards` and `artifacts.recapsByDay` as `{ "date": "YYYY-MM-DD", "count": N }`.
-- **Tokens**: from Freebuff Usage settings (`freebuff.com/?settings=usage`) or the CLI `/usage` and `/stats`: `tokens.total`, `tokens.input`, `tokens.output`, `tokens.costUsd`, `tokens.savedUsd`, `tokens.peakDay` (`{ "date": "...", "tokens": N }`), `tokens.byDay` (`{ "date": "...", "tokens": N }`), `tokens.recent`, and optionally `tokens.mostInChat` only from a measured per-chat figure.
+- **Tokens**: from Freebuff Usage settings (`freebuff.com/?settings=usage`) or the CLI `/usage` and `/stats`: `tokens.total`, `tokens.input`, `tokens.output`, `tokens.costUsd`, `tokens.savedUsd`, `tokens.peakDay` (`{ "date": "...", "tokens": N }`), `tokens.byDay` (`{ "date": "...", "tokens": N }`), `tokens.recent`, and optionally `tokens.mostInChat` only from a measured per-chat figure. Filled from the Usage page on 30 December 2026: lifetime 177.7M tokens, saved $121, peak day 26 December 2026 with 89.6M tokens, current streak 1 day, longest streak 2 days, last 7 days 1,217 messages with 176.2M tokens (174.8M input, 168.4M read from cache, 1.3M output). Still open: `tokens.byDay`, lifetime input and output, `tokens.costUsd` and `tokens.mostInChat`.
 - **Burn**: from Freebuff Usage or `GET /api/v1/freebuff/session`, in freebucks: `burned.today` (`{ "used": N, "limit": N, "remaining": N }`), `burned.byDay` (`{ "date": "...", "used": N, "limit": N }`), `burned.peak`.
 - **Tokenmaxxing**: `tokenmaxxing.mostInChat`, `tokenmaxxing.closestToLimit`, `tokenmaxxing.daysAtLimit`. The page derives peaks from `tokens` and `burned` when those are empty.
 
