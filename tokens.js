@@ -193,6 +193,16 @@
         kind: 'compact'
       },
       {
+        label: 'day current token streak',
+        value: tokens.currentStreak,
+        kind: 'count'
+      },
+      {
+        label: 'day longest token streak',
+        value: tokens.longestStreak,
+        kind: 'count'
+      },
+      {
         label: 'freebucks burned today',
         value: today ? today.used : null,
         kind: 'amount',
