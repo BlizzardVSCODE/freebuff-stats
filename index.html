@@ -1,117 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freebuff by the numbers / 21 December 2026</title>
-<meta name="description" content="A nightly ledger of Sarang's Freebuff activity: projects, chats, crews, watchers, alerts, artifacts, tokens, burn, tokenmaxxing and standing rules.">
-<meta name="theme-color" content="#0b0a09">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a09'/%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11' stroke='%23ff6534' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Srijan's Freebuff ledger / 30 December 2026</title>
+<meta name="description" content="A calm, public ledger of Srijan's Freebuff and GitHub activity: repositories, commits, a day grid with streaks, projects, watchers, alerts, artifacts, tokens, burn and standing rules.">
+<meta name="theme-color" content="#171614">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171614'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h14' stroke='%23C0915F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var theme = 'dark';
+  try {
+    var saved = localStorage.getItem('srijan-ledger-theme');
+    if (saved === 'light' || saved === 'dark') theme = saved;
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+  } catch (error) {}
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
 <style id="critical-css">
-:root{--bg:#0b0a09;--bg-2:#12100e;--ink:#f1eadc;--ink-soft:#d3c9b8;--muted:#9b9183;--faint:#857c6e;--line:rgba(235, 224, 206, 0.14);--line-strong:rgba(235, 224, 206, 0.28);--accent:#ff6534;--accent-soft:rgba(255, 101, 52, 0.12);--accent-deep:#c54016;--paper:#ebe3d2;--paper-ink:#171410;--paper-soft:#473f34;--paper-muted:#6c6151;--paper-line:rgba(23, 20, 16, 0.2);--paper-accent:#b63b15;--serif:"Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;--sans:"Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;--mono:"DM Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;--wrap:1360px;--gutter:clamp(1.25rem, 4.6vw, 4.5rem);--topbar-h:68px;--section-pad:clamp(5rem, 9vw, 8.5rem);--ease:cubic-bezier(0.16, 1, 0.3, 1);--plot-h:clamp(300px, 36vw, 420px);--plot-pad:3.25rem}
+:root{--bg:#171614;--surface:#1C1B19;--surface-2:#232220;--surface-3:#2C2A26;--text:#E5E1D9;--muted:#9C978E;--faint:#7B766E;--border:#2D2B27;--border-strong:#3C3934;--accent:#C0915F;--accent-text:#D6AE82;--accent-soft:rgba(192,145,95,.14);--accent-ink:#1D150D;--shadow:0 1px 2px rgba(0,0,0,.28),0 10px 28px rgba(0,0,0,.2);--sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",ui-monospace,Menlo,monospace}
+html[data-theme=light]{--bg:#EFEDE8;--surface:#F8F7F4;--surface-2:#F1EFEA;--surface-3:#E6E3DC;--text:#1F1E1B;--muted:#5F5C56;--faint:#8A857C;--border:#D6D2CA;--border-strong:#C3BEB4;--accent:#90542B;--accent-text:#7A4522;--accent-soft:rgba(144,84,43,.1);--accent-ink:#FBF8F3;--shadow:0 1px 2px rgba(31,30,27,.05),0 10px 26px rgba(31,30,27,.06)}
 *,::after,::before{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-body,figcaption,figure,h1,h2,h3,p{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,p,figure,dl,dd{margin:0}
 a{color:inherit}
-svg{max-width:100%}
 [hidden]{display:none!important}
-::selection{background:var(--accent);color:#170b06}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.rules :focus-visible{outline-color:var(--paper-accent)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:fixed;top:.75rem;left:.75rem;z-index:300;padding:.8rem 1rem;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transform:translateY(-200%);transition:transform .3s var(--ease)}
+.skip-link{position:fixed;top:.75rem;left:.75rem;z-index:300;padding:.6rem .9rem;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:.85rem;font-weight:600;text-decoration:none;transform:translateY(-200%);transition:transform .2s ease}
 .skip-link:focus{transform:translateY(0)}
-.noscript-note{z-index:2;width:min(100% - 2*var(--gutter),var(--wrap));margin:calc(var(--topbar-h) + 1rem) auto 0;padding:.9rem 1rem;border:1px solid var(--accent);background:var(--bg-2);color:var(--ink);font-size:.92rem}
-#atmosphere{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.88}
-.noscript-note,.wrap,main{position:relative}
-.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
-.noscript-note+main,main{z-index:1}
-.progress-top,.topbar{position:fixed;inset:0 0 auto 0}
-.progress-top{display:none;z-index:140;height:2px;background:rgba(235,224,206,.08);pointer-events:none}
-.progress-top span{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left center}
-.topbar{z-index:100;height:var(--topbar-h);border-bottom:1px solid transparent;transition:background-color .35s ease,border-color .35s ease}
-.topbar.is-scrolled,body.menu-open .topbar{background:rgba(11,10,9,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
-.topbar__inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100% - 2*var(--gutter),var(--wrap));height:100%;margin-inline:auto}
-.brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);text-decoration:none}
-.brand__mark{width:22px;height:22px;color:var(--accent);transition:transform .8s var(--ease)}
-.brand__mark path,.colophon__brand path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
-.brand:hover .brand__mark{transform:rotate(90deg)}
-.brand__name{padding-bottom:2px;font-family:var(--serif);font-size:1.32rem;font-weight:500;line-height:1;letter-spacing:-.02em}
-.brand__tag{margin-top:2px;padding:.3rem .45rem .25rem;border:1px solid var(--line-strong);color:var(--muted);font-size:.58rem}
-.brand__tag,.index-toggle,.topbar__meta{font-family:var(--mono);line-height:1;letter-spacing:.16em;text-transform:uppercase}
-.topbar__meta{position:absolute;left:50%;transform:translateX(-50%);color:var(--faint);font-size:.62rem;white-space:nowrap}
-.index-toggle{display:inline-flex;align-items:center;gap:.75rem;padding:.65rem 0 .65rem .75rem;border:0;background:0 0;color:var(--ink);font-size:.66rem;cursor:pointer}
-.index-toggle__label{min-width:2.8em;text-align:right}
-.index-toggle__icon{position:relative;display:inline-block;width:20px;height:12px}
-.index-toggle__icon i{position:absolute;right:0;display:block;height:1px;background:currentColor;transition:transform .4s var(--ease),width .4s var(--ease),top .4s var(--ease)}
-.index-toggle__icon i:first-child{top:2px;width:20px}
-.index-toggle__icon i:last-child{top:9px;width:13px}
-.index-toggle:hover .index-toggle__icon i:last-child{width:20px}
-.index-toggle[aria-expanded=true] .index-toggle__icon i:first-child{top:6px;transform:rotate(45deg)}
-.index-toggle[aria-expanded=true] .index-toggle__icon i:last-child{top:6px;width:20px;transform:rotate(-45deg)}
-.index-panel{position:fixed;inset:var(--topbar-h)0 0 0;z-index:90;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,10,9,.965);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transform:translateY(-12px);transition:opacity .35s ease,transform .45s var(--ease)}
-.index-panel.is-open{opacity:1;transform:none}
-.index-panel__inner{display:flex;flex-direction:column;min-height:100%;padding-block:clamp(1.6rem,4vh,3.2rem) 1.8rem}
-.index-panel__top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1.05rem;border-bottom:1px solid var(--line)}
-.index-panel__hint{color:var(--muted);font-family:var(--mono);font-size:.62rem;line-height:1;letter-spacing:.14em;text-transform:uppercase}
-.index-panel__title{margin:clamp(1.4rem,4vh,2.8rem)0 clamp(1rem,3vh,2.2rem);font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.5rem);font-weight:340;line-height:1;letter-spacing:-.035em}
-.hero__line em,.index-panel__title em{color:var(--accent);font-style:italic;font-weight:300}
-.index-nav__list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.5rem,5vw,6rem);margin:0;padding:0;list-style:none}
-.index-nav__list li{border-bottom:1px solid var(--line)}
-.index-nav a{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;align-items:baseline;gap:.8rem;padding:clamp(.72rem,1.25vh,1.05rem)0;color:var(--ink-soft);text-decoration:none;transition:color .25s ease,padding-left .35s var(--ease)}
-.index-nav a:hover{padding-left:.55rem;color:var(--accent)}
-.index-nav__num{color:var(--accent);font-family:var(--mono);font-size:.62rem;letter-spacing:.1em}
-.index-nav__name{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.92rem);font-weight:350;line-height:1.1;letter-spacing:-.02em}
-.index-nav__note,.index-panel__foot{color:var(--faint);font-family:var(--mono);text-transform:uppercase}
-.index-nav__note{font-size:.58rem;letter-spacing:.1em;white-space:nowrap}
-.index-panel__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 1rem;margin-top:auto;padding-top:clamp(2rem,5vh,4rem);font-size:.6rem;letter-spacing:.14em}
-.progress-rail,.rail__readout{display:flex;color:var(--muted)}
-.progress-rail{position:fixed;top:50%;right:clamp(.75rem,1.6vw,1.5rem);z-index:60;flex-direction:column;align-items:center;gap:.8rem;pointer-events:none;transform:translateY(-50%)}
-.rail__readout{align-items:baseline;gap:.18rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em}
-.rail__readout b{color:var(--accent);font-size:.72rem;font-weight:500}
-.hero__chapters i,.hero__issue i,.rail__readout i{color:var(--faint);font-style:normal}
-.rail__track{position:relative;width:1px;height:clamp(140px,28vh,240px);background:var(--line-strong)}
-.rail__ticks{position:absolute;inset:0;z-index:1}
-.rail__tick{position:absolute;right:-2px;width:5px;height:1px;background:var(--line-strong);transition:width .3s var(--ease),background-color .3s ease,right .3s var(--ease)}
-.rail__tick.is-active{right:-5px;width:11px;background:var(--accent)}
-.rail__fill{position:absolute;inset:0;z-index:2;background:var(--accent);transform:scaleY(0);transform-origin:top center}
-.rail__word{margin-top:.15rem;color:var(--faint);font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl}
-.progress-rail.is-paper,.progress-rail.is-paper .rail__readout{color:var(--paper-soft)}
-.progress-rail.is-paper .rail__readout b{color:var(--paper-accent)}
-.progress-rail.is-paper .rail__readout i,.progress-rail.is-paper .rail__word{color:var(--paper-muted)}
-.progress-rail.is-paper .rail__track{background:rgba(23,20,16,.25)}
-.progress-rail.is-paper .rail__tick{background:rgba(23,20,16,.3)}
-.progress-rail.is-paper .rail__fill,.progress-rail.is-paper .rail__tick.is-active{background:var(--paper-accent)}
-html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .95s var(--ease);transition-delay:var(--delay, 0ms)}
-html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
-.hero{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:calc(var(--topbar-h) + clamp(2.4rem,7vh,5rem));padding-bottom:clamp(1.5rem,3.6vh,2.6rem);overflow:hidden}
-.hero::before{content:"";background:radial-gradient(58% 56%at 82% 28%,rgba(255,101,52,.12),transparent 68%),linear-gradient(180deg,transparent 72%,rgba(11,10,9,.72) 100%)}
-.hero::before,.hero__art{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero__orb{position:absolute;top:clamp(10.8rem,21.5vh,12.5rem);right:max(var(--gutter),calc((100% - var(--wrap))/2));width:clamp(270px,32vw,460px);aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(118deg,rgba(255,240,222,.045)0 1px,transparent 1px 6px),radial-gradient(circle at 31% 28%,#ffc08a 0,#ff8a4c 15%,#f4602c 41%,#c23e13 71%,#77230b 100%);box-shadow:0 0 0 1px rgba(255,143,85,.28),0 0 140px rgba(255,101,52,.18),inset -42px -48px 90px rgba(37,9,2,.48);animation:orbIn 1.8s var(--ease) both,orbFloat 16s ease-in-out 1.8s infinite alternate}
-.hero__orb::after,.hero__orb::before{content:"";position:absolute;inset:11%;border:1px solid rgba(255,240,220,.2);border-radius:50%}
-.hero__orb::after{inset:-9%;border:1px solid rgba(255,101,52,.26);border-left-color:transparent;transform:rotate(-30deg)}
-.hero__inner{position:relative;z-index:2;display:flex;flex:1 0 auto;flex-direction:column}
-.hero__eyebrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:clamp(1.1rem,3vh,2rem);border-bottom:1px solid var(--line)}
-.hero__issue{color:var(--muted);font-family:var(--mono);font-size:.64rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.hero__chapters i,.hero__issue i{margin:0 .25rem}
-.hero__title{margin-top:clamp(2.4rem,7vh,4.8rem);color:var(--ink);font-family:var(--serif);font-weight:360;line-height:.83;letter-spacing:-.055em;font-variation-settings:"opsz"144,"SOFT"12,"WONK"0}
-.hero__line{display:block;overflow:hidden;margin-bottom:-.08em;padding-bottom:.09em}
-.hero__line-inner{display:block;transform:translateY(112%);animation:lineUp 1.15s var(--ease) both}
-.hero__line--one .hero__line-inner{font-size:clamp(4.9rem,13.4vw,12.4rem);font-weight:380;animation-delay:.12s}
-.hero__line--two{margin-top:-.015em}
-.hero__line--two .hero__line-inner{font-size:clamp(3.4rem,9.1vw,8.7rem);font-weight:340;line-height:1.02;letter-spacing:-.045em;animation-delay:.26s}
-.hero__line em{margin-right:.04em;letter-spacing:-.035em;font-variation-settings:"opsz"144,"SOFT"60,"WONK"1}
-.hero__date time,.hero__nowrap{white-space:nowrap}
-.hero__foot{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:end;gap:clamp(1.5rem,4vw,4.5rem);margin-top:auto;padding-top:clamp(2.8rem,8vh,5.8rem)}
-.hero__date{display:flex;flex-direction:column;gap:.45rem;min-width:14rem}
-.hero__time,.micro{color:var(--muted);font-family:var(--mono);font-size:.62rem;line-height:1;letter-spacing:.18em;text-transform:uppercase}
-.hero__date time{color:var(--ink);font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.5rem);font-weight:350;line-height:1.05;letter-spacing:-.025em}
-.hero__time{color:var(--faint);line-height:1.4;letter-spacing:.12em}
-.hero__note{max-width:33ch;padding:.25rem 0 .3rem clamp(1rem,2vw,1.7rem);border-left:1px solid var(--line-strong);color:var(--ink-soft);font-size:clamp(.95rem,1.1vw,1.06rem);line-height:1.6}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;padding:1.4rem 1rem 1.1rem;background:var(--surface);border-right:1px solid var(--border);z-index:120}
+.sidebar__brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem 1.25rem;border-bottom:1px solid var(--border)}
+.brand-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.brand-mark svg{width:20px;height:20px}
+.brand-name{display:block;font-family:var(--display);font-size:1.05rem;font-weight:650;line-height:1.2;letter-spacing:-.01em}
+.brand-sub{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.side-nav{display:flex;flex-direction:column;gap:.15rem;margin-top:1rem;overflow-y:auto}
+.side-nav a{display:flex;align-items:center;gap:.7rem;padding:.52rem .6rem;border-radius:8px;color:var(--muted);font-size:.9rem;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+.side-nav a:hover{background:var(--surface-2);color:var(--text)}
+.side-nav a.is-active{background:var(--accent-soft);color:var(--text);font-weight:600}
+.side-nav a.is-active .side-nav__num{color:var(--accent)}
+.side-nav__num{flex:none;width:1.6rem;color:var(--faint);font-family:var(--mono);font-size:.7rem}
+.sidebar__foot{display:flex;flex-direction:column;gap:.3rem;margin-top:auto;padding:1rem .5rem 0;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem}
+.sidebar__foot a{color:var(--text);text-decoration:none}
+.sidebar__foot a:hover{color:var(--accent)}
+.sidebar__credit{color:var(--faint)}
+.sidebar-scrim{position:fixed;inset:0;z-index:110;background:rgba(10,9,8,.55)}
+.main-col{display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:.8rem;height:60px;padding:0 clamp(1rem,3vw,2.25rem);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.menu-btn{display:none;align-items:center;gap:.45rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:.84rem;cursor:pointer}
+.menu-btn svg{width:16px;height:16px}
+.topbar__title{font-family:var(--display);font-size:.98rem;font-weight:600}
+.topbar__meta{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;white-space:nowrap}
+.theme-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.theme-btn:hover{background:var(--surface-2);color:var(--text)}
+.theme-btn svg{width:17px;height:17px}
+.theme-btn .icon-sun{display:none}
+html[data-theme=light] .theme-btn .icon-sun{display:block}
+html[data-theme=light] .theme-btn .icon-moon{display:none}
+main{flex:1;width:min(100%,1120px);margin:0 auto;padding:clamp(1.25rem,3vw,2.5rem) clamp(1rem,3vw,2.25rem) 3.5rem}
+.page{margin-bottom:clamp(2.25rem,4.5vw,3.5rem);scroll-margin-top:78px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.hero{padding:clamp(1.6rem,4.5vw,3.2rem);background:radial-gradient(120% 90% at 100% 0%,var(--accent-soft),transparent 55%),var(--surface)}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.hero__eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero__title{margin-top:1.1rem;font-family:var(--display);font-size:clamp(2.3rem,6vw,4.1rem);font-weight:650;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.hero__title em{color:var(--accent-text);font-style:normal}
+.hero__lead{max-width:56ch;margin-top:1rem;color:var(--muted);font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.6}
+.hero__meta{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;margin-top:1.8rem;padding-top:1.3rem;border-top:1px solid var(--border)}
+.hero__meta dt{color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.hero__meta dd{margin-top:.2rem;font-size:.96rem;font-weight:600}
+.hero__meta dd span{color:var(--muted);font-weight:400}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text);font-size:.9rem;font-weight:600;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.btn:hover{background:var(--surface-3)}
+.btn--primary{border-color:transparent;background:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+.eyebrow{color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase}
+.eyebrow b{margin-right:.35rem;color:var(--accent);font-weight:500}
+.section-side{color:var(--faint);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+h2{margin-top:.35rem;font-family:var(--display);font-size:clamp(1.45rem,2.6vw,1.95rem);font-weight:650;line-height:1.15;letter-spacing:-.02em}
+h2 em{color:var(--accent-text);font-style:normal}
+.deck{max-width:72ch;margin-top:.45rem;margin-bottom:1.2rem;color:var(--muted);font-size:.98rem}
+.deck code,.empty-note code,.figure-note code,p code{font-family:var(--mono);font-size:.86em;padding:.1em .35em;border-radius:4px;background:var(--surface-2);color:var(--text)}
+.panel{padding:clamp(1.1rem,2.4vw,1.6rem)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:.8rem}
+.stat{position:relative;display:flex;flex-direction:column;gap:.3rem;padding:1.05rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.stat__index{color:var(--faint);font-family:var(--mono);font-size:.68rem}
+.stat__value{margin-top:.15rem;font-family:var(--display);font-size:clamp(1.7rem,3vw,2.15rem);font-weight:650;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat__value--compact{font-size:clamp(1.55rem,2.6vw,1.95rem)}
+.stat__value--empty{color:var(--faint);font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+.stat__label{color:var(--muted);font-size:.86rem;line-height:1.4}
+.stat__note{color:var(--faint);font-size:.78rem}
+.stat--running .stat__live{display:inline-block;width:7px;height:7px;margin-right:.4rem;border-radius:50%;background:var(--accent)}
+.step-list{display:grid;gap:.8rem;margin:1.2rem 0 0;padding:0;list-style:none}
+@media (max-width:1023px){.app{grid-template-columns:minmax(0,1fr)}.sidebar{position:fixed;inset:0 auto 0 0;width:min(84vw,300px);transform:translateX(-102%);transition:transform .24s ease;box-shadow:24px 0 60px rgba(0,0,0,.35)}body.sidebar-open .sidebar{transform:none}.menu-btn{display:inline-flex}.topbar__meta{display:none}}
+@media (max-width:560px){main{padding-left:.9rem;padding-right:.9rem}.hero{padding:1.25rem}.hero__meta{gap:.9rem 1.6rem}.section-head{flex-direction:column;align-items:flex-start;gap:.15rem}}
+@media (prefers-reduced-motion:reduce){*,::after,::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
@@ -119,386 +109,264 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="atmosphere" aria-hidden="true"></canvas>
-<div class="progress-top" aria-hidden="true"><span id="progressTopFill"></span></div>
-<header class="topbar" id="topbar">
-<div class="topbar__inner">
-<a class="brand" href="#cover" aria-label="Freebuff by the numbers, back to top">
-<svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
-<span class="brand__name">Freebuff</span>
-<span class="brand__tag">Ledger</span>
-</a>
-<span class="topbar__meta" id="topbarMeta" aria-hidden="true">Sarang / 2026</span>
-<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">
-<span class="index-toggle__label" id="indexToggleLabel">Index</span>
-<span class="index-toggle__icon" aria-hidden="true"><i></i><i></i></span>
-</button>
+<div class="app">
+<aside class="sidebar" id="sidebar" aria-label="Ledger sections">
+<div class="sidebar__brand">
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h12"/></svg></span>
+<div><span class="brand-name">Srijan</span><span class="brand-sub">Freebuff ledger</span></div>
 </div>
-</header>
-<div class="index-panel" id="indexPanel" hidden>
-<div class="wrap index-panel__inner">
-<div class="index-panel__top">
-<span class="kicker"><span class="kicker__num">00</span> Contents</span>
-<span class="index-panel__hint">Ten chapters / one sitting</span>
-</div>
-<nav class="index-nav" aria-label="Page index">
-<p class="index-panel__title">Read the <em>ledger.</em></p>
-<ol class="index-nav__list">
-<li><a href="#glance"><span class="index-nav__num">01</span><span class="index-nav__name">Tonight at a glance</span><span class="index-nav__note">Five numbers</span></a></li>
-<li><a href="#projects"><span class="index-nav__num">02</span><span class="index-nav__name">Projects and chats</span><span class="index-nav__note">Chats per project</span></a></li>
-<li><a href="#activity"><span class="index-nav__num">03</span><span class="index-nav__name">Activity by day</span><span class="index-nav__note">Day by day</span></a></li>
-<li><a href="#crews"><span class="index-nav__num">04</span><span class="index-nav__name">Sub-agents</span><span class="index-nav__note">Crew ledger</span></a></li>
-<li><a href="#watchers"><span class="index-nav__num">05</span><span class="index-nav__name">Watchers and alerts</span><span class="index-nav__note">Watch log</span></a></li>
-<li><a href="#artifacts"><span class="index-nav__num">06</span><span class="index-nav__name">Artifacts and recaps</span><span class="index-nav__note">Documents and cards</span></a></li>
-<li><a href="#tokens"><span class="index-nav__num">07</span><span class="index-nav__name">Tokens and burn</span><span class="index-nav__note">Use and spend</span></a></li>
-<li><a href="#tokenmaxxing"><span class="index-nav__num">08</span><span class="index-nav__name">Tokenmaxxing</span><span class="index-nav__note">Peaks and limits</span></a></li>
-<li><a href="#rules"><span class="index-nav__num">09</span><span class="index-nav__name">Your rules, wired in</span><span class="index-nav__note">Standing rules</span></a></li>
-<li><a href="#updates"><span class="index-nav__num">10</span><span class="index-nav__name">How this page updates</span><span class="index-nav__note">Colophon</span></a></li>
-</ol>
+<nav class="side-nav" aria-label="Sections">
+<a href="#glance" data-nav="glance"><span class="side-nav__num">01</span>At a glance</a>
+<a href="#projects" data-nav="projects"><span class="side-nav__num">02</span>Projects and commits</a>
+<a href="#activity" data-nav="activity"><span class="side-nav__num">03</span>Activity by day</a>
+<a href="#repositories" data-nav="repositories"><span class="side-nav__num">04</span>Repositories</a>
+<a href="#watchers" data-nav="watchers"><span class="side-nav__num">05</span>Watchers and alerts</a>
+<a href="#artifacts" data-nav="artifacts"><span class="side-nav__num">06</span>Artifacts and recaps</a>
+<a href="#tokens" data-nav="tokens"><span class="side-nav__num">07</span>Tokens and burn</a>
+<a href="#tokenmaxxing" data-nav="tokenmaxxing"><span class="side-nav__num">08</span>Tokenmaxxing</a>
+<a href="#rules" data-nav="rules"><span class="side-nav__num">09</span>Standing rules</a>
+<a href="#updates" data-nav="updates"><span class="side-nav__num">10</span>How this page updates</a>
 </nav>
-<div class="index-panel__foot">
-<span>Snapshot / <span id="indexFootDate">21 December 2026</span></span>
-<span>Rebuilt each night</span>
+<div class="sidebar__foot">
+<a href="https://github.com/BlizzardVSCODE" target="_blank" rel="noopener">github.com/BlizzardVSCODE</a>
+<span class="sidebar__credit">Based on sarang-cmd/freebuff-stats</span>
 </div>
-</div>
-</div>
-<aside class="progress-rail" aria-hidden="true">
-<span class="rail__readout"><b id="railChapter">00</b><i>/ 10</i></span>
-<div class="rail__track" id="railTrack"><span class="rail__fill" id="railFill"></span></div>
-<span class="rail__word">Scroll</span>
 </aside>
-<noscript><p class="noscript-note">This ledger draws its numbers with JavaScript. Turn it on to see the counts and charts.</p></noscript>
+<div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+<div class="main-col">
+<header class="topbar" id="topbar">
+<button class="menu-btn" id="menuToggle" type="button" aria-controls="sidebar" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<span>Menu</span>
+</button>
+<span class="topbar__title" id="topbarTitle">Cover</span>
+<span class="topbar__meta" id="topbarMeta">Srijan / BlizzardVSCODE</span>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light theme">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+</button>
+</header>
+<noscript><p class="panel card" style="margin:1rem">This ledger draws its numbers with JavaScript. Turn it on to see the counts and charts.</p></noscript>
 <main id="main">
-<section class="hero" id="cover" data-chapter="00" data-label="Cover">
-<div class="hero__art" aria-hidden="true"><div class="hero__orb"></div></div>
-<div class="wrap hero__inner">
-<div class="hero__eyebrow hero-entrance" style="--d:.05s">
-<span class="kicker"><span class="kicker__dot"></span> Activity ledger</span>
-<span class="hero__issue">Vol. 01 <i>/</i> 2026</span>
-</div>
-<h1 class="hero__title">
-<span class="hero__line hero__line--one"><span class="hero__line-inner">Freebuff</span></span>
-<span class="hero__line hero__line--two"><span class="hero__line-inner"><em>by the</em> <span class="hero__nowrap">numbers.</span></span></span>
-</h1>
-<div class="hero__foot">
-<div class="hero__date hero-entrance" style="--d:.72s">
-<span class="micro">Snapshot</span>
-<time id="heroDate" datetime="2026-12-21">21 December 2026</time>
-<span class="hero__time" id="heroTime">Taken at 21:20</span>
-</div>
-<p class="hero__note hero-entrance" style="--d:.82s" id="heroNote">Rebuilt each night from the day's work across every project, active or settled.</p>
-<div class="seal hero-entrance" style="--d:.92s" aria-hidden="true">
-<svg class="seal__ring" viewBox="0 0 160 160">
-<defs><path id="sealPath" d="M 80,80 m -61,0 a 61,61 0 1,1 122,0 a 61,61 0 1,1 -122,0"/></defs>
-<text><textPath href="#sealPath" startOffset="0" textLength="370" lengthAdjust="spacing">FREEBUFF BY THE NUMBERS · 21 DEC 2026 · </textPath></text>
-</svg>
-<svg class="seal__star" viewBox="0 0 60 60"><path d="M30 7v46M10.1 18.5l39.8 23M49.9 18.5L10.1 41.5"/></svg>
-</div>
-</div>
-<div class="hero__bottom hero-entrance" style="--d:1.02s">
-<a class="hero__scroll" href="#glance"><span>Begin</span><i aria-hidden="true"></i></a>
-<span class="hero__chapters">Ten chapters <i>/</i> 01 snapshot</span>
+
+<section class="page" id="cover" data-label="Cover">
+<div class="card hero">
+<span class="hero__eyebrow"><i aria-hidden="true"></i> Activity ledger / Vol. 01 / 2026</span>
+<h1 class="hero__title">Srijan's <em>Freebuff</em> ledger.</h1>
+<p class="hero__lead" id="heroNote">A calm, public count of Srijan's work on GitHub and in Freebuff. GitHub numbers refresh from the API. Freebuff-only numbers say Not yet until they are pasted in from the app.</p>
+<dl class="hero__meta">
+<div><dt>Owner</dt><dd>Srijan <span>@BlizzardVSCODE</span></dd></div>
+<div><dt>Snapshot</dt><dd><time id="heroDate" datetime="2026-12-30">30 December 2026</time></dd></div>
+<div><dt>Taken</dt><dd id="heroTime">At 14:10 UTC</dd></div>
+<div><dt>Cadence</dt><dd id="heroCadence">Refreshed from GitHub</dd></div>
+</dl>
+<div class="hero__actions">
+<a class="btn btn--primary" href="#glance">Read the ledger</a>
+<a class="btn" href="https://github.com/BlizzardVSCODE/freebuff-stats" target="_blank" rel="noopener">Source on GitHub</a>
 </div>
 </div>
 </section>
-<section class="chapter glance" id="glance" data-chapter="01" data-label="Tonight">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">01</span> Tonight</span>
-<span class="chapter-head__side" id="glanceSide">Snapshot / 21:20</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Tonight at <em>a glance</em></h2>
-<p class="deck">The whole desk in five numbers, across every project, active or settled.</p>
-</div>
+
+<section class="page" id="glance" data-label="At a glance">
+<header class="section-head">
+<div><span class="eyebrow"><b>01</b>Summary</span><h2>At <em>a glance</em></h2></div>
+<span class="section-side" id="glanceSide">Snapshot / 14:10 UTC</span>
 </header>
-<div class="stats" id="glanceStats" role="list" aria-label="Tonight at a glance"></div>
-</div>
+<p class="deck" id="glanceDeck">The whole desk in five numbers. GitHub counts are live from the API. Freebuff-only counts say Not yet until they are pasted in.</p>
+<div class="stats" id="glanceStats" role="list" aria-label="At a glance"></div>
 </section>
-<section class="chapter projects" id="projects" data-chapter="02" data-label="Projects and chats">
-<div class="wrap projects__grid">
-<div class="projects__intro reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">02</span> Work</span>
-<span class="chapter-head__side">Project rows</span>
-</div>
-<h2 class="section-title">Projects <em>and chats</em></h2>
-<p class="deck" id="projectsDeck">Ten projects hold 21 of tonight's 31 chats. The rest of the work sits in nine quieter projects.</p>
-<div class="project-lead">
+
+<section class="page" id="projects" data-label="Projects and commits">
+<header class="section-head">
+<div><span class="eyebrow"><b>02</b>Work</span><h2>Projects <em>and commits</em></h2></div>
+<span class="section-side">Project rows</span>
+</header>
+<p class="deck" id="projectsDeck">Commits by Srijan per public repository.</p>
+<div class="grid-2">
+<div class="card panel">
 <span class="micro">Out in front</span>
-<div class="project-lead__main">
-<span class="project-lead__num" id="projectLeadCount" data-count="6">6</span>
-<div class="project-lead__copy"><strong id="projectLeadName">HL Study Dashboard</strong><span>chats in the lead</span></div>
+<div class="project-lead">
+<span class="project-lead__num" id="projectLeadCount" data-count="12">12</span>
+<div class="project-lead__copy"><strong id="projectLeadName">mouse-manager-pro</strong><span>commits in the lead</span></div>
 </div>
+<p class="figure-note" id="projectsFreebuff">Freebuff projects and chats are not in this snapshot yet. Source: the Freebuff Desktop local-projects folder on Srijan's PC.</p>
 </div>
-</div>
-<div class="projects__chart reveal" style="--delay:120ms">
-<figure class="bar-figure" data-chart="projects">
-<figcaption class="figure-cap"><span>Chats per project</span><span id="projectCap">10 projects / 21 chats shown</span></figcaption>
-<ol class="hbars" id="projectChart" aria-label="Chats per project"></ol>
-<p class="figure-note" id="projectNote">The rows above hold 21 of 31 chats. The other 9 projects hold 10 chats between them.</p>
-</figure>
-</div>
-</div>
-</section>
-<section class="chapter activity" id="activity" data-chapter="03" data-label="Activity by day">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">03</span> Rhythm</span>
-<span class="chapter-head__side" id="activitySide">09 Nov to 21 Dec 2026</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Activity <em>by day</em></h2>
-<p class="deck" id="activityDeck">Six days with activity, from 9 November to 21 December 2026. Today alone holds 17 of the 31 chats.</p>
-</div>
-</header>
-<figure class="vchart-figure reveal" data-chart="activity" style="--delay:100ms">
-<figcaption class="figure-cap"><span>Chats per day</span><span id="activityCap">6 active days / 31 chats</span></figcaption>
-<div class="vchart">
-<div class="vchart__axis" id="activityAxis" aria-hidden="true"></div>
-<div class="vchart__main">
-<div class="vchart__plot">
-<div class="vchart__scale" id="activityScale" aria-hidden="true"></div>
-<ol class="vchart__bars" id="activityBars" aria-label="Chats per active day"></ol>
-</div>
-<ol class="vchart__dates" id="activityDates" aria-hidden="true"></ol>
-</div>
-</div>
-<p class="figure-note" id="activityNote">Quiet days are left out. 17 of 31 chats happened today, 21 December.</p>
+<figure class="card panel" data-chart="projects">
+<figcaption class="figure-cap"><span>Commits by Srijan per repository</span><span id="projectCap">2 repositories / 12 commits shown</span></figcaption>
+<ol class="hbars" id="projectChart" aria-label="Commits by repository"></ol>
+<p class="figure-note" id="projectNote"></p>
 </figure>
 </div>
 </section>
-<section class="chapter crews" id="crews" data-chapter="04" data-label="Sub-agents">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">04</span> Crews</span>
-<span class="chapter-head__side">Crews ordered, a floor</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title"><span class="nowrap">Sub-<em>agents</em></span></h2>
-<p class="deck">The councils, site crews and reviews that ran under the main chats. Exact per-chat counts are not public, so treat these crew orders as a floor.</p>
-</div>
+
+<section class="page" id="activity" data-label="Activity by day">
+<header class="section-head">
+<div><span class="eyebrow"><b>03</b>Rhythm</span><h2>Activity <em>by day</em></h2></div>
+<span class="section-side" id="activitySide">Day grid / last 26 weeks</span>
 </header>
-<div class="crews__grid">
-<aside class="crews__summary reveal" aria-label="Sub-agents ordered today">
-<div class="crews__headline">
-<span class="crews__number" id="crewTotal" data-count="42">42</span>
-<span class="crews__today">ordered<br>today</span>
+<p class="deck" id="activityDeck">Commits by Srijan, one cell per day. Quiet days stay in the grid so the rhythm is easy to read.</p>
+<div class="stats" id="streakStats" role="list" aria-label="Activity and streaks"></div>
+<div class="card panel day-grid-card">
+<div class="day-grid__head">
+<div><span class="micro">Last 26 weeks</span><p class="figure-note" id="dayGridRange">Commits per day, darker is busier.</p></div>
+<div class="day-grid__legend" aria-hidden="true"><span>Less</span><i class="is-0"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-4"></i><span>More</span></div>
 </div>
-<div class="tally" id="crewTally" aria-hidden="true"></div>
-<p class="crews__explain" id="crewExplain">Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor. Exact per-chat counts are not public.</p>
-</aside>
-<div class="crews__ledger reveal" style="--delay:120ms">
-<div class="floor-bar">
-<span class="floor-bar__tag"><i aria-hidden="true"></i><span id="floorLabel">Crews ordered, a floor</span></span>
-<span class="floor-bar__note" id="floorNote">Exact per-chat counts are not public.</span>
-</div>
-<table class="crew-table">
-<caption class="sr-only">Crews ordered, a floor. Exact per-chat counts are not public.</caption>
-<thead><tr><th scope="col">Crew</th><th scope="col">Sub-agents</th><th scope="col">Note</th></tr></thead>
-<tbody id="crewRows"></tbody>
-</table>
-<p class="crews__total"><span class="crews__total-mark" aria-hidden="true"></span><span id="crewTotalLine">42 ordered today, more across past days</span></p>
+<div class="day-grid__scroll">
+<div class="day-grid__inner">
+<div class="day-grid__months" id="dayGridMonths" aria-hidden="true"></div>
+<div class="day-grid__body">
+<div class="day-grid__weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+<div class="day-grid" id="dayGrid" role="img" aria-label="Commits per day over the last 26 weeks"></div>
 </div>
 </div>
+</div>
+<p class="figure-note" id="activityNote"></p>
 </div>
 </section>
-<section class="chapter watch" id="watchers" data-chapter="05" data-label="Watchers and alerts">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">05</span> Watch</span>
-<span class="chapter-head__side" id="watchSide">Snapshot / 21:20</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Watchers <em>and alerts</em></h2>
-<p class="deck" id="watchDeck">Three kinds of watcher, 15 on in total. Five alert sources fired 590 alerts.</p>
-</div>
+
+<section class="page" id="repositories" data-label="Repositories">
+<header class="section-head">
+<div><span class="eyebrow"><b>04</b>Repositories</span><h2>Repositories</h2></div>
+<span class="section-side">GitHub API / public repos</span>
 </header>
-<div class="watch__grid">
-<div class="watch__panel watch__panel--watchers reveal">
-<div class="watch__panel-head">
-<span class="micro">On watch</span>
-<span class="watch__big"><span id="watcherTotal" data-count="15">15</span><small>watchers on</small></span>
-</div>
+<p class="deck" id="repoDeck">Public repositories on GitHub, with counts from the API at snapshot time.</p>
+<div class="repo-list" id="repoList"></div>
+</section>
+
+<section class="page" id="watchers" data-label="Watchers and alerts">
+<header class="section-head">
+<div><span class="eyebrow"><b>05</b>Watch</span><h2>Watchers <em>and alerts</em></h2></div>
+<span class="section-side" id="watchSide">Snapshot / 14:10 UTC</span>
+</header>
+<p class="deck" id="watchDeck">Freebuff watcher and alert counts are not in this snapshot yet.</p>
+<div class="grid-2">
+<div class="card panel">
+<div class="watch__head"><span class="micro">On watch</span><span class="watch__big"><span id="watcherTotal" class="is-empty">Not yet</span><small>watchers on</small></span></div>
 <ul class="watcher-list" id="watcherList"></ul>
+<p class="figure-note" id="watcherSource">Source: Freebuff Desktop watchers and local configuration on Srijan's PC.</p>
 </div>
-<div class="watch__panel watch__panel--alerts reveal" style="--delay:120ms">
-<div class="watch__panel-head watch__panel-head--alerts">
-<div>
-<span class="micro">Alerts fired</span>
-<span class="watch__big"><span id="alertTotal" data-count="590">590</span></span>
-</div>
-<p class="watch__brief" id="alertBrief">Main Gmail carries 563 of them. GitHub issues fired none.</p>
-</div>
-<ul class="alert-list" id="alertList" data-chart="alerts"></ul>
-</div>
+<div class="card panel" data-chart="alerts">
+<div class="watch__head"><div><span class="micro">Alerts fired</span><span class="watch__big"><span id="alertTotal" class="is-empty">Not yet</span></span></div></div>
+<p class="figure-note" id="alertBrief">No alert sources yet.</p>
+<ul class="alert-list" id="alertList"></ul>
+<p class="figure-note" id="alertSource">Source: Freebuff Desktop alerts, Gmail, calendar and GitHub issues.</p>
 </div>
 </div>
 </section>
-<section class="chapter artifacts" id="artifacts" data-chapter="06" data-label="Artifacts and recaps">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">06</span> Output</span>
-<span class="chapter-head__side">Documents and daily recaps</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Artifacts <em>and recaps</em></h2>
-<p class="deck" id="artifactsDeck">33 documents kept. 19 of them are daily recap cards, gathered across six evenings.</p>
-</div>
+
+<section class="page" id="artifacts" data-label="Artifacts and recaps">
+<header class="section-head">
+<div><span class="eyebrow"><b>06</b>Output</span><h2>Artifacts <em>and recaps</em></h2></div>
+<span class="section-side">Documents and daily recaps</span>
 </header>
-<div class="artifacts__grid">
-<div class="artifacts__summary reveal">
+<p class="deck" id="artifactsDeck">Documents and daily recap cards are not in this snapshot yet.</p>
+<div class="grid-2">
+<div class="card panel">
 <div class="artifact-stat">
-<span class="artifact-stat__value" id="docTotal" data-count="33">33</span>
+<span class="artifact-stat__value is-empty" id="docTotal">Not yet</span>
 <div class="artifact-stat__copy"><span class="artifact-stat__label">documents</span><span class="artifact-stat__sub">written and kept</span></div>
 </div>
-<div class="artifact-stat artifact-stat--recap">
-<span class="artifact-stat__value" id="recapTotalBig" data-count="19">19</span>
-<div class="artifact-stat__copy"><span class="artifact-stat__label">daily recap cards</span><span class="artifact-stat__sub" id="recapOfDocs">of the 33 documents</span></div>
+<div class="artifact-stat">
+<span class="artifact-stat__value is-empty" id="recapTotalBig">Not yet</span>
+<div class="artifact-stat__copy"><span class="artifact-stat__label">daily recap cards</span><span class="artifact-stat__sub" id="recapOfDocs">not yet counted</span></div>
 </div>
 <div class="doc-grid" id="docGrid" aria-hidden="true"></div>
-<div class="doc-legend">
-<span><i class="is-recap" aria-hidden="true"></i>Daily recap cards <b id="legendRecap">19</b></span>
-<span><i aria-hidden="true"></i>Other documents <b id="legendOther">14</b></span>
+<div class="doc-legend"><span><i class="is-recap" aria-hidden="true"></i>Daily recap cards <b id="legendRecap">0</b></span><span><i aria-hidden="true"></i>Other documents <b id="legendOther">0</b></span></div>
+<p class="figure-note" id="artifactsNote">Source: Freebuff artifacts and daily recaps on Srijan's PC.</p>
 </div>
-</div>
-<div class="recaps reveal" style="--delay:120ms">
-<div class="recaps__head">
-<div><span class="micro">Recap cards per day</span><h3 class="recaps__title">Evening by evening.</h3></div>
-<span class="recaps__meta" id="recapsMeta">6 days / 19 cards</span>
-</div>
+<div class="card panel">
+<div class="recaps__head"><div><span class="micro">Recap cards per day</span><h3 class="recaps__title">Evening by evening.</h3></div><span class="recaps__meta" id="recapsMeta">No days yet</span></div>
 <ol class="recaps__list" id="recapList" aria-label="Daily recap cards per day"></ol>
-<div class="recaps__foot"><span>All recap cards</span><strong id="recapTotalFoot" data-count="19">19</strong></div>
-</div>
+<div class="recaps__foot"><span>All recap cards</span><strong id="recapTotalFoot">0</strong></div>
 </div>
 </div>
 </section>
-<section class="chapter tokens" id="tokens" data-chapter="07" data-label="Tokens and burn">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">07</span> Fuel</span>
-<span class="chapter-head__side">Token ledger / daily burn</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Tokens <em>and burn</em></h2>
-<p class="deck" id="tokensDeck">No token figures yet. Fill <code>tokens.total</code>, <code>tokens.input</code>, <code>tokens.output</code>, <code>tokens.costUsd</code>, <code>tokens.peakDay</code> and <code>tokens.byDay</code> from Freebuff Usage or the CLI.</p>
-</div>
+
+<section class="page" id="tokens" data-label="Tokens and burn">
+<header class="section-head">
+<div><span class="eyebrow"><b>07</b>Fuel</span><h2>Tokens <em>and burn</em></h2></div>
+<span class="section-side">Token ledger / daily burn</span>
 </header>
+<p class="deck" id="tokensDeck">No token figures yet. Fill <code>tokens.total</code>, <code>tokens.input</code>, <code>tokens.output</code>, <code>tokens.costUsd</code>, <code>tokens.peakDay</code> and <code>tokens.byDay</code> from Freebuff Usage or the CLI.</p>
 <div class="stats" id="tokenStats" role="list" aria-label="Tokens and burn"></div>
-<div class="fuel__grid">
-<div class="fuel__panel reveal" style="--delay:100ms">
-<figure class="bar-figure" data-chart="token-days">
+<div class="grid-2 grid-2--fuel">
+<figure class="card panel" data-chart="token-days">
 <figcaption class="figure-cap"><span>Tokens per day, busiest first</span><span id="tokenCap">No days yet</span></figcaption>
 <ol class="hbars" id="tokenDayList" aria-label="Tokens per day"></ol>
-<p class="fuel__empty" id="tokenDayEmpty">No token days yet. Fill <code>tokens.byDay</code> from Freebuff account Usage (<code>freebuff.com/?settings=usage</code>) or the CLI <code>/usage</code> and <code>/stats</code> commands.</p>
+<p class="empty-note" id="tokenDayEmpty">No token days yet. Fill <code>tokens.byDay</code> from Freebuff account Usage (<code>freebuff.com/?settings=usage</code>) or the CLI <code>/usage</code> and <code>/stats</code> commands.</p>
 <p class="figure-note" id="tokenNote"></p>
 </figure>
-</div>
-<div class="fuel__panel reveal" style="--delay:180ms">
+<div class="card panel">
 <div class="burn-meter" id="burnMeter" data-chart="burn-meter">
-<div class="burn-meter__head">
-<span class="burn-meter__label">Burned today, freebucks</span>
-<span class="burn-meter__value is-empty" id="burnPercent">Not yet</span>
-</div>
+<div class="burn-meter__head"><span class="burn-meter__label">Burned today, freebucks</span><span class="burn-meter__value is-empty" id="burnPercent">Not yet</span></div>
 <div class="burn-meter__track" aria-hidden="true"><span class="burn-meter__fill" id="burnFill"></span></div>
-<div class="burn-meter__foot" id="burnFoot">No burn figures yet. Fill <code>burned.today.used</code> and <code>burned.today.limit</code> in freebucks from <code>GET /api/v1/freebuff/session</code>.</div>
+<p class="figure-note" id="burnFoot">No burn figures yet. Fill <code>burned.today.used</code> and <code>burned.today.limit</code> in freebucks from <code>GET /api/v1/freebuff/session</code> or Freebuff Usage.</p>
 </div>
-<figure class="bar-figure fuel__burn-days" data-chart="burn-days">
+<figure class="burn-days" data-chart="burn-days">
 <figcaption class="figure-cap"><span>Burn by day, closest to the limit first</span><span id="burnCap">No days yet</span></figcaption>
 <ol class="burn-list" id="burnDayList" aria-label="Burn by day"></ol>
-<p class="fuel__empty" id="burnDayEmpty">No burn days yet. Fill <code>burned.today</code> and <code>burned.byDay</code> in freebucks from <code>GET /api/v1/freebuff/session</code> and session charges.</p>
+<p class="empty-note" id="burnDayEmpty">No burn days yet. Fill <code>burned.today</code> and <code>burned.byDay</code> in freebucks.</p>
 </figure>
-</div>
 </div>
 </div>
 </section>
-<section class="chapter maxing" id="tokenmaxxing" data-chapter="08" data-label="Tokenmaxxing">
-<div class="wrap">
-<header class="chapter-head reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">08</span> Maxing</span>
-<span class="chapter-head__side">Peaks / limits</span>
-</div>
-<div class="chapter-head__row">
-<h2 class="section-title">Token<em>maxxing</em></h2>
-<p class="deck" id="maxingDeck">No tokenmaxxing figures yet. Fill <code>tokenmaxxing.peakDay</code>, <code>tokenmaxxing.mostInChat</code>, <code>tokenmaxxing.closestToLimit</code> and <code>tokenmaxxing.daysAtLimit</code>.</p>
-</div>
+
+<section class="page" id="tokenmaxxing" data-label="Tokenmaxxing">
+<header class="section-head">
+<div><span class="eyebrow"><b>08</b>Maxing</span><h2>Token<em>maxxing</em></h2></div>
+<span class="section-side">Peaks / limits</span>
 </header>
+<p class="deck" id="maxingDeck">No tokenmaxxing figures yet. Fill <code>tokenmaxxing.peakDay</code>, <code>tokenmaxxing.mostInChat</code>, <code>tokenmaxxing.closestToLimit</code> and <code>tokenmaxxing.daysAtLimit</code>.</p>
 <div class="stats" id="maxingStats" role="list" aria-label="Tokenmaxxing stats"></div>
-<div class="maxing__grid">
-<ol class="maxing-list reveal" id="maxingList" aria-label="Tokenmaxxing peaks"></ol>
-<aside class="maxing__aside reveal" style="--delay:120ms">
+<div class="grid-2">
+<ol class="maxing-list card panel" id="maxingList" aria-label="Tokenmaxxing peaks"></ol>
+<aside class="card panel">
 <span class="micro">What counts as tokenmaxxing</span>
 <p class="maxing__copy">A token day totals input and output tokens. Burn is freebucks spent against the daily limit. One hour equals 5 freebucks. Closest to the limit is the highest share of that limit used in one day.</p>
 <p class="maxing__copy maxing__copy--muted">Freebuff usage is counted per account day, not per chat. The most tokens in one chat stays empty until a measured figure is added to <code>tokens.mostInChat</code>.</p>
 <p class="maxing__copy maxing__copy--muted">Token fields come from Freebuff Usage (<code>freebuff.com/?settings=usage</code>) or CLI <code>/usage</code> and <code>/stats</code>. Burn fields come from <code>GET /api/v1/freebuff/session</code> and session charges, in freebucks.</p>
 </aside>
 </div>
-</div>
 </section>
-<section class="rules" id="rules" data-chapter="09" data-label="Your rules">
-<div class="wrap rules__grid">
-<div class="rules__intro reveal">
-<div class="chapter-head__meta chapter-head__meta--paper">
-<span class="kicker kicker--paper"><span class="kicker__num">09</span> Standing rules</span>
-<span class="chapter-head__side">Wired in</span>
-</div>
-<h2 class="section-title">Your rules, <em>wired in.</em></h2>
-<p class="deck deck--paper" id="rulesDeck">11 standing instructions behind every session. They travel with the work, from the first brief to the last check.</p>
-<div class="rules__seal-wrap">
-<div class="rules__count"><span class="rules__count-num" id="rulesCount" data-count="11">11</span><span>rules<br>in force</span></div>
-<div class="rules__stamp" aria-hidden="true"><span>In force</span><strong id="rulesStampDate">21.12.2026</strong><span>Freebuff</span></div>
-</div>
+
+<section class="page" id="rules" data-label="Standing rules">
+<header class="section-head">
+<div><span class="eyebrow"><b>09</b>Standing rules</span><h2>Your rules, <em>wired in.</em></h2></div>
+<span class="section-side">Wired in</span>
+</header>
+<p class="deck" id="rulesDeck">Standing instructions behind every session.</p>
+<div class="card panel rules__panel">
+<div class="rules__head">
+<div class="rules__count"><span class="rules__count-num" id="rulesCount" data-count="10">10</span><span>rules<br>in force</span></div>
+<div class="rules__stamp" aria-hidden="true"><span>In force</span><strong id="rulesStampDate">30.12.2026</strong><span>Freebuff</span></div>
 </div>
 <ol class="rules-list" id="rulesList" aria-label="Standing rules"></ol>
 </div>
 </section>
-<section class="chapter updates" id="updates" data-chapter="10" data-label="How this page updates">
-<div class="wrap">
-<div class="updates__grid">
-<div class="updates__intro reveal">
-<div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">10</span> Colophon</span>
-<span class="chapter-head__side">One data file</span>
-</div>
-<h2 class="section-title section-title--small">How this page <em>updates</em></h2>
-<p class="deck">Numbers live in <code>data.json</code>. A later job can refresh them without editing the code.</p>
-</div>
-<ol class="steps reveal" style="--delay:120ms">
-<li class="step">
-<span class="step__num">01</span>
-<div class="step__body"><h3>Collect</h3><p>Each night, a job counts the day's work across every project, including settled ones, and writes a new <code>data.json</code>.</p></div>
-</li>
-<li class="step">
-<span class="step__num">02</span>
-<div class="step__body"><h3>Render</h3><p>When the site is served, every visit reads <code>data.json</code> and redraws the totals, charts and tables. Refresh the page for the latest snapshot. No framework and no build step.</p></div>
-</li>
-<li class="step">
-<span class="step__num">03</span>
-<div class="step__body"><h3>Open from disk</h3><p>Browsers block local data reads when a page is opened as a file. For that case, <code>index.html</code> carries a matching snapshot. On the web, <code>data.json</code> is the source.</p></div>
-</li>
+
+<section class="page" id="updates" data-label="How this page updates">
+<header class="section-head">
+<div><span class="eyebrow"><b>10</b>Colophon</span><h2>How this page <em>updates</em></h2></div>
+<span class="section-side">One data file</span>
+</header>
+<p class="deck">Numbers live in <code>data.json</code>. A GitHub Action rebuilds them from the GitHub API. Freebuff numbers stay as they are until you paste them in.</p>
+<ol class="steps">
+<li class="card panel step"><span class="step__num">01</span><div class="step__body"><h3>Collect</h3><p>On each push to <code>main</code> and once a day, the Refresh data workflow runs <code>scripts/refresh.mjs</code>. It counts repositories, commits, releases, pull requests, issues and active days from the GitHub API, then writes <code>data.json</code>.</p></div></li>
+<li class="card panel step"><span class="step__num">02</span><div class="step__body"><h3>Render</h3><p>Each visit reads <code>data.json</code> and draws the totals, day grid and tables. Refresh the page for the latest snapshot. No framework and no build step.</p></div></li>
+<li class="card panel step"><span class="step__num">03</span><div class="step__body"><h3>Add Freebuff numbers</h3><p>Paste tokens, burn, watchers, alerts, artifacts, chats and projects into the Freebuff fields in <code>data.json</code>. The refresh script keeps those fields. Open from disk: <code>index.html</code> carries a matching snapshot, and the script updates it too.</p></div></li>
 </ol>
-</div>
 <footer class="colophon">
-<div class="colophon__brand">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
-<span>Freebuff by the numbers</span>
-</div>
-<p class="colophon__meta">Snapshot <span id="footDate">21 December 2026</span> <i>/</i> Rebuilt each night</p>
+<div class="colophon__brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h12"/></svg></span><div><strong>Srijan's Freebuff ledger</strong><span>Snapshot <span id="footDate">30 December 2026</span> / <span id="footCadence">Refreshed from GitHub</span></span></div></div>
 <div class="colophon__links">
-<a class="colophon__link" href="https://github.com/sarang-cmd/freebuff-stats" target="_blank" rel="noopener">Source on GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
-<a class="colophon__link" href="#cover">Back to top <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5"/></svg></a>
+<a class="colophon__link" href="https://github.com/BlizzardVSCODE/freebuff-stats" target="_blank" rel="noopener">Source on GitHub</a>
+<a class="colophon__link" href="https://github.com/sarang-cmd/freebuff-stats" target="_blank" rel="noopener">Based on sarang-cmd/freebuff-stats</a>
+<a class="colophon__link" href="#cover">Back to top</a>
 </div>
 </footer>
-</div>
 </section>
 </main>
-<script id="data-fallback" type="application/json">{"meta":{"title":"Freebuff by the numbers","owner":"Sarang","date":"2026-12-29","dateLabel":"29 December 2026","dateShort":"29.12.2026","snapshotTime":"23:45","cadence":"Rebuilt each night","heroNote":"Rebuilt each night from the day's work across every project, active or settled.","refreshedAt":"2026-12-29T22:50:28Z"},"glance":[{"id":"projects","value":31,"label":"projects"},{"id":"chats","value":67,"label":"chats"},{"id":"running","value":0,"label":"chats running","note":"at 23:45"},{"id":"artifacts","value":89,"label":"artifacts"},{"id":"watchers","value":10,"label":"watchers on"}],"projects":[{"name":"HL Study Dashboard","chats":9},{"name":"Santorini Reel","chats":8},{"name":"Threshold Teardown","chats":4},{"name":"Vercel Fast Origin Transfer Audit","chats":4},{"name":"Hall Pass Research","chats":4},{"name":"Freebuff Stats Site","chats":3},{"name":"lm-subs Marketing","chats":3},{"name":"DragonDetector","chats":3},{"name":"Dresden Old Town Walk","chats":2},{"name":"Dresden City Guide Map","chats":2},{"name":"Space 3D Prompt Collection","chats":2},{"name":"Mouse Manager Pro Local","chats":2},{"name":"sarang-cmd.github.io","chats":1},{"name":"OneTap","chats":1},{"name":"ByTune","chats":1},{"name":"sarang.s-pit-wall","chats":1},{"name":"AI 2027 On Track","chats":1},{"name":"glance","chats":1},{"name":"Teachy Windows Port","chats":1},{"name":"GitHub Profile README","chats":1},{"name":"Tidewater Scroll Animation","chats":1},{"name":"AI Children's Book Studio","chats":1},{"name":"Night Shift Retro Site","chats":1},{"name":"Clipdeck","chats":1},{"name":"Coffee Shop Dashboard","chats":1},{"name":"Streetline","chats":1},{"name":"Inkwell Landing Page","chats":1},{"name":"Hush 3d Scroll Animation","chats":1},{"name":"handy-flow","chats":1},{"name":"Gatekeeper Feasibility","chats":1},{"name":"Mouse Manager Pro","chats":1}],"activityByDay":[{"date":"2026-11-09","chats":2},{"date":"2026-12-05","chats":1},{"date":"2026-12-15","chats":1},{"date":"2026-12-16","chats":8},{"date":"2026-12-20","chats":1},{"date":"2026-12-21","chats":1},{"date":"2026-12-23","chats":3},{"date":"2026-12-24","chats":1},{"date":"2026-12-26","chats":8},{"date":"2026-12-28","chats":5},{"date":"2026-12-29","chats":36}],"subagents":{"orderedToday":1,"floorLabel":"Crews ordered, a floor","floorNote":"One council review ran today: Tally redesign A.","totalLabel":"1 ordered today, crews from past days add more","pastDaysNote":"The council crews ran on 21 December: 14 in Council A, 14 in Council B and 14 in Council C.","crews":[{"name":"Council A","count":14,"note":"21 December"},{"name":"Council B","count":14,"note":"21 December"},{"name":"Council C","count":14,"note":"21 December"},{"name":"Council D","count":0,"note":"Stopped","state":"stopped"},{"name":"AI 2027 site crew","count":"10 to 20","note":"Range"},{"name":"ByTune","count":"10 to 15","note":"Per task across 5 tasks"},{"name":"Pitwall","count":12,"note":"Logged"},{"name":"lm-subs review","count":5,"note":"Logged"},{"name":"Dresden walk","count":"10+","note":"At least 10"},{"name":"study dashboard","count":"several","note":"Not itemised"}]},"watchers":{"total":10,"items":[{"name":"Scheduled jobs","count":5},{"name":"App alerts","count":5},{"name":"Chat watchers","count":0}]},"alerts":{"sources":[{"name":"main Gmail","count":772},{"name":"calendar","count":28},{"name":"sarang.cmd Gmail","count":23},{"name":"infinityrazor3 Gmail","count":3},{"name":"GitHub issues","count":0}]},"artifacts":{"documents":79,"dailyRecapCards":47,"recapsByDay":[{"date":"2026-12-15","count":3},{"date":"2026-12-16","count":3},{"date":"2026-12-17","count":3},{"date":"2026-12-18","count":3},{"date":"2026-12-19","count":3},{"date":"2026-12-20","count":3},{"date":"2026-12-21","count":3},{"date":"2026-12-22","count":3},{"date":"2026-12-23","count":3},{"date":"2026-12-24","count":3},{"date":"2026-12-25","count":3},{"date":"2026-12-26","count":4},{"date":"2026-12-27","count":3},{"date":"2026-12-28","count":3},{"date":"2026-12-29","count":4}]},"tokens":{"total":3010000000,"input":null,"output":null,"costUsd":null,"savedUsd":2120,"peakDay":{"date":"2026-12-06","tokens":602900000},"currentStreak":21,"longestStreak":21,"recent":{"days":7,"messages":7516,"total":1070000000,"input":1050000000,"cacheRead":991000000,"output":11300000},"mostInChat":null,"byDay":[],"source":"Freebuff Usage settings, 25 December 2026","note":"Still missing: tokens.byDay, lifetime tokens.input and tokens.output, and tokens.mostInChat. Fill tokens.byDay from Freebuff Usage daily tokens and tokens.mostInChat only from a measured per-chat figure."},"burned":{"today":null,"peak":null,"byDay":[],"source":"","note":"No burn figures yet. Fill burned.today (used, limit, remaining) and burned.byDay in freebucks from GET /api/v1/freebuff/session and session charges. Fill burned.peak from the highest burn day."},"tokenmaxxing":{"peakDay":null,"mostInChat":null,"closestToLimit":null,"daysAtLimit":null,"note":"No tokenmaxxing figures yet. Fill tokenmaxxing.mostInChat, tokenmaxxing.closestToLimit and tokenmaxxing.daysAtLimit. The page derives peaks from tokens.peakDay, tokens.byDay and burned.byDay when these are empty."},"rules":[{"text":"Progress updates every 2 minutes.","em":"every 2 minutes"},{"text":"Never open windows on his laptop.","em":"Never open windows"},{"text":"No em or en dashes.","em":"No em or en dashes"},{"text":"Daily recap at 22:00.","em":"22:00"},{"text":"Ask before Obsidian writes.","em":"Ask before Obsidian writes"},{"text":"Brief before changes.","em":"Brief before changes"},{"text":"Five working sessions.","em":"Five working sessions"},{"text":"One sub-agent per small task.","em":"One sub-agent per small task"},{"text":"Real photos for guides.","em":"Real photos"},{"text":"Only say it works after the system shows it.","em":"Only say it works after the system shows it"},{"text":"For deadlines name the date and say he must act.","em":"name the date and say he must act"}]}</script>
+</div>
+</div>
+<script id="data-fallback" type="application/json">{"meta":{"title":"Srijan's Freebuff ledger","owner":"Srijan","handle":"BlizzardVSCODE","date":"2026-12-30","dateLabel":"30 December 2026","dateShort":"30.12.2026","snapshotTime":"14:17 UTC","cadence":"Refreshed from GitHub","heroNote":"A calm, public count of Srijan's work on GitHub and in Freebuff. GitHub numbers refresh from the API. Freebuff-only numbers say Not yet until they are pasted in from the app.","refreshedAt":"2026-12-30T14:17:34Z"},"glance":[{"id":"repos","value":2,"label":"public repositories"},{"id":"commits","value":13,"label":"commits by Srijan"},{"id":"releases","value":2,"label":"releases"},{"id":"pullRequests","value":16,"label":"pull requests"},{"id":"chats","value":null,"label":"Freebuff chats","note":""}],"projects":[{"name":"mouse-manager-pro","commits":13}],"projectsNotYet":"Freebuff projects and chats are not in this snapshot yet. Source: the Freebuff Desktop local-projects folder on Srijan's PC. Paste them into projects and glance in data.json.","activityByDay":[{"date":"2026-12-27","count":12},{"date":"2026-12-30","count":1}],"streaks":{"current":1,"longest":1},"repos":{"items":[{"name":"mouse-manager-pro","description":"Mouse Manager Pro: a free, modern clone of Mouse Manager and Advanced Mouse Manager for Windows 11. Map any mouse button to any keyboard shortcut.","language":"C#","fork":false,"kind":"Windows app","url":"https://github.com/BlizzardVSCODE/mouse-manager-pro","site":"https://mouse-manager-pro-dashboard.vercel.app","siteLabel":"App and dashboard","stars":1,"forks":0,"commits":13,"releases":2,"pullRequests":16,"issues":9,"created":"2026-12-26","pushed":"2026-12-30","latestRelease":{"tag":"v2.0.0","name":"Mouse Manager Pro 2.0.0","date":"2026-12-27","url":"https://github.com/BlizzardVSCODE/mouse-manager-pro/releases/tag/v2.0.0"}},{"name":"freebuff-stats","description":"Srijan's Freebuff ledger: a calm, public single-page ledger of Freebuff and GitHub activity.","language":"","fork":true,"kind":"This ledger","url":"https://github.com/BlizzardVSCODE/freebuff-stats","site":"https://blizzardvscode.github.io/freebuff-stats/","siteLabel":"Live ledger","stars":0,"forks":0,"commits":0,"releases":0,"pullRequests":0,"issues":0,"created":"2026-12-30","pushed":"2026-12-29","latestRelease":null}],"totals":{"repos":2,"commits":13,"releases":2,"pullRequests":16,"issues":9},"source":"GitHub API for @BlizzardVSCODE at snapshot time"},"watchers":{"total":null,"items":[],"note":"Watcher counts are not in this snapshot yet. Add watchers.total and watchers.items in data.json from Freebuff Desktop.","source":"Source: Freebuff Desktop watchers and local configuration on Srijan's PC."},"alerts":{"sources":[],"note":"Alert counts are not in this snapshot yet. Add sources to alerts.sources in data.json from Freebuff Desktop.","source":"Source: Freebuff Desktop alerts, Gmail, calendar and GitHub issues."},"artifacts":{"documents":null,"dailyRecapCards":null,"recapsByDay":[],"note":"Documents and daily recap cards are not in this snapshot yet. Add counts to artifacts in data.json from Freebuff Desktop.","source":"Source: Freebuff artifacts and daily recaps on Srijan's PC."},"tokens":{"total":null,"input":null,"output":null,"costUsd":null,"savedUsd":null,"peakDay":null,"currentStreak":null,"longestStreak":null,"recent":{},"mostInChat":null,"byDay":[],"source":"Freebuff Usage settings (freebuff.com/?settings=usage) or the CLI /usage and /stats","note":"Still missing: every token figure. Paste tokens.total, tokens.input, tokens.output, tokens.costUsd, tokens.savedUsd, tokens.peakDay, tokens.byDay and tokenmaxxing fields from Freebuff Usage. tokens.mostInChat needs a measured per-chat figure."},"burned":{"today":null,"peak":null,"byDay":[],"source":"Freebuff Usage settings and GET /api/v1/freebuff/session","note":"No burn figures yet. Fill burned.today (used, limit, remaining) and burned.byDay in freebucks from Freebuff Usage or GET /api/v1/freebuff/session. Fill burned.peak from the highest burn day."},"tokenmaxxing":{"peakDay":null,"mostInChat":null,"closestToLimit":null,"daysAtLimit":null,"note":"No tokenmaxxing figures yet. Fill tokenmaxxing.mostInChat, tokenmaxxing.closestToLimit and tokenmaxxing.daysAtLimit. The page derives peaks from tokens.peakDay, tokens.byDay and burned.byDay when these are empty."},"rules":[{"text":"Do not move the real mouse pointer.","em":"Do not move the real mouse pointer"},{"text":"Never open visible windows on his desktop.","em":"Never open visible windows"},{"text":"Never bring windows to the front.","em":"Never bring windows to the front"},{"text":"Screenshots only in a headless browser.","em":"a headless browser"},{"text":"No em dashes in the page copy.","em":"No em dashes"},{"text":"Use a warm, calm palette with soft contrast.","em":"soft contrast"},{"text":"Make it look like a well-designed Windows app.","em":"a well-designed Windows app"},{"text":"Keep the page responsive and readable on a phone.","em":"readable on a phone"},{"text":"Never invent a number. Show Not yet with the source.","em":"Never invent a number"},{"text":"Keep credit to sarang-cmd/freebuff-stats.","em":"sarang-cmd/freebuff-stats"}]}</script>
 </body>
 </html>
