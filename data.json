@@ -3,13 +3,13 @@
     "title": "Srijan's Freebuff ledger",
     "owner": "Srijan",
     "handle": "BlizzardVSCODE",
-    "date": "2026-12-30",
-    "dateLabel": "30 December 2026",
-    "dateShort": "30.12.2026",
-    "snapshotTime": "14:35 UTC",
+    "date": "2026-12-31",
+    "dateLabel": "31 December 2026",
+    "dateShort": "31.12.2026",
+    "snapshotTime": "14:37 UTC",
     "cadence": "Refreshed from GitHub",
     "heroNote": "A calm, public count of Srijan's work on GitHub and in Freebuff. GitHub numbers refresh from the API. Freebuff-only numbers say Not yet until they are pasted in from the app.",
-    "refreshedAt": "2026-12-30T14:35:22Z"
+    "refreshedAt": "2026-12-31T14:37:17Z"
   },
   "glance": [
     {
@@ -93,7 +93,7 @@
       {
         "name": "freebuff-stats",
         "description": "Srijan's Freebuff ledger: a calm, public single-page ledger of Freebuff and GitHub activity.",
-        "language": "",
+        "language": "JavaScript",
         "fork": true,
         "kind": "This ledger",
         "url": "https://github.com/BlizzardVSCODE/freebuff-stats",
